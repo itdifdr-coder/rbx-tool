@@ -46,7 +46,7 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "build:site": "node scripts/build-site.mjs",
-    "test": "npm run build && node --test test/",
+    "test": "npm run build && node --test \"test/*.test.mjs\"",
     "prepublishOnly": "npm test"
   },
   "dependencies": {
