@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>rbx viewer: browse scripts in Roblox .rbx archives</title>
+  <meta name="description" content="Drop a Roblox Archive (.rbx) file to browse and compare its Luau scripts. Runs entirely in your browser.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='4' width='24' height='24' rx='4' transform='rotate(12 16 16)' fill='%23f2b84b'/%3E%3Crect x='12' y='12' width='8' height='8' transform='rotate(12 16 16)' fill='%230f1115'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true"></span>
+      <span class="name">rbx<span class="dim">/viewer</span></span>
+    </div>
+    <div class="files" id="loaded"></div>
+    <div class="actions">
+      <label class="btn" title="Open an .rbx file">
+        Open<input type="file" id="pick" accept=".rbx" hidden>
+      </label>
+      <label class="btn ghost" id="compareBtn" hidden title="Compare with another .rbx file">
+        Compare with…<input type="file" id="pickB" accept=".rbx" hidden>
+      </label>
+      <a class="btn ghost" href="https://github.com/itdifdr-coder/rbx-tool" id="repo">GitHub</a>
+    </div>
+  </header>
+
+  <main id="app">
+    <section class="empty" id="empty">
+      <div class="drop">
+        <div class="drop-icon" aria-hidden="true"></div>
+        <h1>Drop a Roblox <code>.rbx</code> file</h1>
+        <p>Browse every script in the place with real names and syntax highlighting.
+           Drop two files to see which scripts changed.</p>
+        <p class="privacy">Nothing is uploaded. The archive is read by JavaScript in this tab.</p>
+        <label class="btn big">Choose file<input type="file" id="pickEmpty" accept=".rbx" multiple hidden></label>
+      </div>
+    </section>
+
+    <section class="workspace" id="workspace" hidden>
+      <aside class="sidebar">
+        <div class="meta" id="meta"></div>
+        <input type="search" id="filter" placeholder="Filter scripts…  ( / )" autocomplete="off" spellcheck="false">
+        <nav id="tree" class="tree"></nav>
+        <div class="side-actions">
+          <button class="btn ghost small" id="downloadAll">Download scripts (.zip)</button>
+        </div>
+      </aside>
+      <article class="viewer">
+        <div class="viewer-head" id="viewerHead"></div>
+        <div class="code-wrap" id="code"></div>
+      </article>
+    </section>
+  </main>
+
+  <div class="dropping" id="dropping" hidden><span>Drop to open</span></div>
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

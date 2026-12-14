@@ -1,0 +1,12 @@
+node_modules/
+dist/
+site-dist/
+*.tgz
+
+# Never commit real game files
+*.rbx
+*.rbxl
+*.rbxlx
+*.rbxm
+*.rbxmx
+samples/

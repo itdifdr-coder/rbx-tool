@@ -1,0 +1,61 @@
+{
+  "name": "rbx-tool",
+  "version": "0.1.0",
+  "description": "Unpack, repack and diff Roblox Archive (.rbx) files. Library, CLI and in-browser viewer.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/itdifdr-coder/rbx-tool.git"
+  },
+  "homepage": "https://itdifdr-coder.github.io/rbx-tool/",
+  "bugs": {
+    "url": "https://github.com/itdifdr-coder/rbx-tool/issues"
+  },
+  "keywords": [
+    "roblox",
+    "rbx",
+    "rbxl",
+    "luau",
+    "roblox-studio",
+    "archive"
+  ],
+  "bin": {
+    "rbx": "dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./node": {
+      "types": "./dist/node.d.ts",
+      "default": "./dist/node.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "build:site": "node scripts/build-site.mjs",
+    "test": "npm run build && node --test test/",
+    "prepublishOnly": "npm test"
+  },
+  "dependencies": {
+    "@noble/hashes": "^2.0.0",
+    "fzstd": "^0.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "esbuild": "^0.28.0",
+    "typescript": "^7.0.0"
+  }
+}
